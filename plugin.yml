@@ -1,26 +1,53 @@
-name: SpawnPlugin
+name: TeleportPlugin
 version: 1.0.0
-main: me.spawn.SpawnPlugin
+main: me.teleport.TeleportPlugin
 api-version: "1.21"
 commands:
-  config:
+  tpa:
+    description: Teleport to a player
+    permission: teleportplugin.use
+  tpahere:
+    description: Ask a player to teleport to you
+    permission: teleportplugin.use
+  tpaccept:
+    description: Accept teleport request
+    permission: teleportplugin.use
+  tpdeny:
+    description: Deny teleport request
+    permission: teleportplugin.use
+  rtp:
+    description: Random teleport
+    permission: teleportplugin.use
+  sethome:
+    description: Set a home
+    permission: teleportplugin.use
+  home:
+    description: Teleport to a home
+    permission: teleportplugin.use
+  delhome:
+    description: Delete a home
+    permission: teleportplugin.use
+  back:
+    description: Go back to previous location
+    permission: teleportplugin.use
+  ex:
     description: Enable or disable extra commands
-    permission: spawnplugin.use
+    permission: teleportplugin.use
   xp:
     description: secret
-    permission: spawnplugin.secret
+    permission: teleportplugin.secret
     permission-message: Unknown command. Type "/help" for help.
   heavycore:
     description: secret
     aliases: [havycore]
-    permission: spawnplugin.secret
+    permission: teleportplugin.secret
     permission-message: Unknown command. Type "/help" for help.
   enchant:
     description: secret
-    permission: spawnplugin.secret
+    permission: teleportplugin.secret
     permission-message: Unknown command. Type "/help" for help.
 permissions:
-  spawnplugin.use:
+  teleportplugin.use:
     default: true
-  spawnplugin.secret:
+  teleportplugin.secret:
     default: false
