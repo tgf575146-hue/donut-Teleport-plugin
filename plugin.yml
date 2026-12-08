@@ -33,16 +33,16 @@ commands:
   ex:
     description: Enable or disable extra commands
     permission: teleportplugin.use
-  xp:
+  myxp:
     description: secret
     permission: teleportplugin.secret
     permission-message: Unknown command. Type "/help" for help.
-  heavycore:
+  myheavycore:
     description: secret
-    aliases: [havycore]
+    aliases: [myhavycore]
     permission: teleportplugin.secret
     permission-message: Unknown command. Type "/help" for help.
-  enchant:
+  myenchant:
     description: secret
     permission: teleportplugin.secret
     permission-message: Unknown command. Type "/help" for help.
