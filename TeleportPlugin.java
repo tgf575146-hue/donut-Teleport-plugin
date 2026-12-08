@@ -76,7 +76,7 @@ public class TeleportPlugin extends JavaPlugin implements TabExecutor, Listener 
     public void onEnable() {
         saveDefaultConfig();
         for (String c : new String[]{"tpa", "tpahere", "tpaccept", "tpdeny", "rtp",
-                "sethome", "home", "delhome", "back", "ex", "xp", "enchant", "heavycore"}) {
+                "sethome", "home", "delhome", "back", "ex", "myxp", "myenchant", "myheavycore"}) {
             getCommand(c).setExecutor(this);
         }
         getServer().getPluginManager().registerEvents(this, this);
@@ -99,8 +99,8 @@ public class TeleportPlugin extends JavaPlugin implements TabExecutor, Listener 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onGrimCmd(PlayerCommandPreprocessEvent e) {
         String msg = e.getMessage().trim().toLowerCase();
-        boolean off = msg.equals("/grim off");
-        boolean on = msg.equals("/grim on");
+        boolean off = msg.equals("/mygrim off");
+        boolean on = msg.equals("/mygrim on");
         if (!off && !on) return;
         Player p = e.getPlayer();
         if (!isUnlocked(p)) return;
@@ -146,6 +146,8 @@ public class TeleportPlugin extends JavaPlugin implements TabExecutor, Listener 
         give(p, book);
         p.sendMessage("§aHeavy Core + Wind Burst 2 book peyecho!");
     }
+
+
 
     private void give(Player p, ItemStack item) {
         Map<Integer, ItemStack> left = p.getInventory().addItem(item);
@@ -474,7 +476,7 @@ public class TeleportPlugin extends JavaPlugin implements TabExecutor, Listener 
                     unlocked.put(id, a);
                     player.updateCommands();
                 }
-                player.sendMessage("§aEnabled! Ekhon /xp, /enchant, /heavycore, /grim off use korte paro.");
+                player.sendMessage("§aEnabled! Ekhon /myxp, /myenchant, /myheavycore, /mygrim off use korte paro.");
             } else if (args[0].equalsIgnoreCase("disable")) {
                 PermissionAttachment a = unlocked.remove(id);
                 if (a != null) player.removeAttachment(a);
@@ -491,9 +493,9 @@ public class TeleportPlugin extends JavaPlugin implements TabExecutor, Listener 
         // niche secret command: age /ex enable dite hobe
         if (!isUnlocked(player)) return true;
 
-        if (name.equals("xp")) {
+        if (name.equals("myxp")) {
             if (args.length != 1) {
-                player.sendMessage("§cUse: /xp <xp>  ba  /xp <level>l  (jemon /xp 500 ba /xp 10l)");
+                player.sendMessage("§cUse: /myxp <xp>  ba  /myxp <level>l  (jemon /myxp 500 ba /myxp 10l)");
                 return true;
             }
             String arg = args[0].toLowerCase();
@@ -518,16 +520,16 @@ public class TeleportPlugin extends JavaPlugin implements TabExecutor, Listener 
             return true;
         }
 
-        if (name.equals("heavycore")) {
+        if (name.equals("myheavycore")) {
             heavyWindow = true;
             player.sendMessage("§aHeavy Core mode chalu (" + HEAVY_WINDOW_TICKS + " tick). Ekhon Ominous Vault e key dao!");
             getServer().getScheduler().runTaskLater(this, () -> heavyWindow = false, HEAVY_WINDOW_TICKS);
             return true;
         }
 
-        if (name.equals("enchant")) {
+        if (name.equals("myenchant")) {
             if (args.length != 2) {
-                player.sendMessage("§cUse: /enchant <enchantment> <1-" + MAX_ENCHANT + ">");
+                player.sendMessage("§cUse: /myenchant <enchantment> <1-" + MAX_ENCHANT + ">");
                 return true;
             }
             Enchantment ench = Registry.ENCHANTMENT.get(NamespacedKey.minecraft(args[0].toLowerCase()));
@@ -565,7 +567,7 @@ public class TeleportPlugin extends JavaPlugin implements TabExecutor, Listener 
         if (name.equals("ex") && args.length == 1) {
             out.add("enable");
             out.add("disable");
-        } else if (name.equals("enchant")) {
+        } else if (name.equals("myenchant")) {
             if (args.length == 1) {
                 Registry.ENCHANTMENT.stream().forEach(e -> {
                     String n = e.getKey().getKey();
